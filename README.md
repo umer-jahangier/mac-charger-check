@@ -1,7 +1,18 @@
-# Charger Check
+# Charger Check — macOS charger & battery-health menu-bar widget
 
-A macOS menu-bar widget for Apple Silicon that answers **"is my charger good?"** and shows
-every live power/battery stat macOS exposes — plus a one-click jump to the native 85% charge limit.
+[![License: MIT](https://img.shields.io/github/license/umer-jahangier/mac-charger-check?color=brightgreen)](LICENSE)
+[![Platform: macOS 14+](https://img.shields.io/badge/platform-macOS%2014%2B-black?logo=apple&logoColor=white)](https://github.com/umer-jahangier/mac-charger-check)
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-M1--M4-555?logo=apple&logoColor=white)](https://github.com/umer-jahangier/mac-charger-check)
+[![Swift 6](https://img.shields.io/badge/Swift-6-orange?logo=swift&logoColor=white)](https://swift.org)
+[![Last commit](https://img.shields.io/github/last-commit/umer-jahangier/mac-charger-check)](https://github.com/umer-jahangier/mac-charger-check/commits/main)
+
+A lightweight **macOS menu-bar widget for Apple Silicon** that answers one question at a glance:
+**is my MacBook charger good enough?** It shows live charger **wattage, voltage and current**, how
+many watts flow into the battery vs. the system, full **battery health** (maximum capacity,
+condition, cycle count, temperature), and a one-click shortcut to the native **85% charge limit**.
+
+A free, open-source alternative to tools like **coconutBattery** and **AlDente** — no background
+daemon, no admin rights, all read-only.
 
 Built and tested on: **MacBook Pro (Mac16,8), Apple M4 Pro, macOS 26.5.2**.
 
@@ -91,6 +102,38 @@ Quit from the widget's footer. To launch at login, add `Charger Check.app` in
 - `install.sh` — one-line clone + build + install + Login Item
 - `Info.plist`, `build.sh`
 
+## FAQ
+
+**Is my MacBook charger good enough?**
+Charger Check reads the adapter's negotiated USB-C Power Delivery wattage and grades it. An
+Apple-silicon MacBook Pro wants 70–96 W; anything lower still charges but slowly and can't
+fast-charge. If the Mac ever draws more power than the adapter supplies, it flags that the
+battery is draining on AC.
+
+**How do I check battery health on a Mac?**
+The widget surfaces macOS's own "Maximum Capacity %" and battery condition, plus cycle count
+(against the 1000-cycle rating), temperature and voltage — the same numbers as System Settings,
+live in your menu bar.
+
+**How do I limit battery charging to 80% or 85% on macOS?**
+macOS 26.4+ has a built-in Charge Limit (80–100% in 5% steps). Charger Check links straight to it
+so you can cap charging at 85% to slow battery wear. Arbitrary limits (e.g. 83%) require a
+privileged background daemon, which this app deliberately avoids.
+
+**Does it work on M1, M2, M3 and M4?**
+Yes. It's built for Apple Silicon and reads the standard `AppleSmartBattery` registry present on
+all M-series Macs. Developed and tested on an M4 Pro.
+
+**Does it need admin rights, a kernel extension, or a background daemon?**
+No. Everything is read-only via `ioreg` and `system_profiler`. The only thing it changes is
+opening the Battery settings pane when you click the charge-limit button.
+
+**Is it a free alternative to AlDente or coconutBattery?**
+It answers the same "is my charger good / how healthy is my battery" questions, free and
+open-source. For arbitrary hardware charge-limiting (custom thresholds below 80%) AlDente's daemon
+is still needed; Charger Check sticks to Apple's native, safer limit.
+
 ## License
 
 [MIT](LICENSE) © Umer Jahangier
+
