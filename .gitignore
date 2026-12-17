@@ -1,0 +1,9 @@
+# Build output
+ChargeGuard.app/
+*.o
+*.swiftmodule
+build/
+DerivedData/
+
+# macOS
+.DS_Store
