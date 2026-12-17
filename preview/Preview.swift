@@ -51,6 +51,37 @@ func render(dark: Bool, file: String) {
     print("wrote \(file)")
 }
 
+// A representative slice of the macOS menu bar, showing the Charger Check
+// item (same MenuLabel view the app draws) beside typical system icons.
+@MainActor
+func renderMenuBar(file: String) {
+    let mon = mockMonitor()
+    let strip = HStack(spacing: 20) {
+        Image(systemName: "wifi")
+        Image(systemName: "magnifyingglass")
+        Image(systemName: "switch.2")
+        MenuLabel(mon: mon)
+        Text("Thu 9:41")
+    }
+    .font(.system(size: 14))
+    .foregroundStyle(.white)
+    .padding(.horizontal, 22)
+    .frame(height: 40)
+    .background(Color(white: 0.17))
+    .environment(\.colorScheme, .dark)
+
+    let renderer = ImageRenderer(content: strip)
+    renderer.scale = 3.0
+    guard let img = renderer.nsImage,
+          let tiff = img.tiffRepresentation,
+          let rep = NSBitmapImageRep(data: tiff),
+          let png = rep.representation(using: .png, properties: [:]) else {
+        print("render failed: \(file)"); return
+    }
+    try? png.write(to: URL(fileURLWithPath: file))
+    print("wrote \(file)")
+}
+
 @main
 struct PreviewMain {
     static func main() {
@@ -59,6 +90,7 @@ struct PreviewMain {
         DispatchQueue.main.async {
             render(dark: false, file: "preview-light.png")
             render(dark: true, file: "preview-dark.png")
+            renderMenuBar(file: "menubar-icon.png")
             exit(0)
         }
         app.run()

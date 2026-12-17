@@ -5,9 +5,32 @@ every live power/battery stat macOS exposes — plus a one-click jump to the nat
 
 Built and tested on: **MacBook Pro (Mac16,8), Apple M4 Pro, macOS 26.5.2**.
 
+## Install
+
+One line — clones the source, builds it, installs the app to `~/Applications`, adds a
+Login Item, and launches it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/umer-jahangier/mac-charger-check/main/install.sh | bash
+```
+
+Prefer not to pipe to `bash`? Clone and run the same script yourself:
+
+```bash
+git clone https://github.com/umer-jahangier/mac-charger-check.git
+cd mac-charger-check && ./install.sh
+```
+
+Requires the Swift toolchain (`xcode-select --install`). Apple Silicon, macOS 14+.
+Re-running the installer updates an existing install in place.
+
 ## Screenshots
 
-The menu-bar popover, in light and dark mode (rendered with live readings):
+In the menu bar (shows a battery/⚡ glyph and the current charge):
+
+<img src="menubar-icon.png" width="420" alt="Charger Check in the macOS menu bar">
+
+The popover, in light and dark mode (rendered with live readings):
 
 | Light | Dark |
 |:---:|:---:|
@@ -64,7 +87,8 @@ Quit from the widget's footer. To launch at login, add `Charger Check.app` in
 
 - `Sources/Core.swift` — model, data reader, SwiftUI views
 - `Sources/App.swift` — `@main` menu-bar entry point
-- `preview/Preview.swift` — renders `preview-light.png` / `preview-dark.png` offscreen
+- `preview/Preview.swift` — renders `preview-light.png` / `preview-dark.png` / `menubar-icon.png` offscreen
+- `install.sh` — one-line clone + build + install + Login Item
 - `Info.plist`, `build.sh`
 
 ## License
