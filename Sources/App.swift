@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct ChargeGuardApp: App {
+struct ChargerCheckApp: App {
     @StateObject private var mon = Monitor()
     var body: some Scene {
         MenuBarExtra {

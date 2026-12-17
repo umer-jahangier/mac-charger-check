@@ -1,4 +1,4 @@
-# ChargeGuard
+# Charger Check
 
 A macOS menu-bar widget for Apple Silicon that answers **"is my charger good?"** and shows
 every live power/battery stat macOS exposes — plus a one-click jump to the native 85% charge limit.
@@ -11,7 +11,7 @@ The menu-bar popover, in light and dark mode (rendered with live readings):
 
 | Light | Dark |
 |:---:|:---:|
-| <img src="preview-light.png" width="300" alt="ChargeGuard popover — light mode"> | <img src="preview-dark.png" width="300" alt="ChargeGuard popover — dark mode"> |
+| <img src="preview-light.png" width="300" alt="Charger Check popover — light mode"> | <img src="preview-dark.png" width="300" alt="Charger Check popover — dark mode"> |
 
 ## What it shows
 
@@ -28,7 +28,7 @@ The menu-bar title shows a battery/bolt glyph and the current %.
 
 ## Charger verdict logic
 
-An M4 Pro expects a **70–96 W** adapter. ChargeGuard grades the connected adapter:
+An M4 Pro expects a **70–96 W** adapter. Charger Check grades the connected adapter:
 
 - **≥ 67 W** → Good (full-speed; ≥ 70 W also fast-charges)
 - **30–66 W** → Underpowered (charges slowly, no fast-charge)
@@ -52,12 +52,12 @@ There is no public CLI to set it, so it can't be toggled from inside the app.
 
 ```bash
 ./build.sh
-open ChargeGuard.app
+open "Charger Check.app"
 ```
 
 Requires the Swift toolchain (ships with Xcode / Command Line Tools). The app is ad-hoc
 signed and runs as a menu-bar accessory (`LSUIElement`), so it has no Dock icon.
-Quit from the widget's footer. To launch at login, add `ChargeGuard.app` in
+Quit from the widget's footer. To launch at login, add `Charger Check.app` in
 **System Settings → General → Login Items**.
 
 ### Files

@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>ChargeGuard</string>
+    <string>Charger Check</string>
     <key>CFBundleDisplayName</key>
-    <string>ChargeGuard</string>
+    <string>Charger Check</string>
     <key>CFBundleExecutable</key>
-    <string>ChargeGuard</string>
+    <string>ChargerCheck</string>
     <key>CFBundleIdentifier</key>
-    <string>com.local.chargeguard</string>
+    <string>com.local.chargercheck</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

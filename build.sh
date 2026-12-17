@@ -1,16 +1,16 @@
 #!/bin/bash
-# Build ChargeGuard.app — a menu-bar battery/charger widget. No signing identity needed.
+# Build "Charger Check.app" — a menu-bar battery/charger widget. No signing identity needed.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP="ChargeGuard.app"
+APP="Charger Check.app"
 echo "Building $APP…"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Info.plist "$APP/Contents/Info.plist"
 
 swiftc -O -parse-as-library \
-    -o "$APP/Contents/MacOS/ChargeGuard" \
+    -o "$APP/Contents/MacOS/ChargerCheck" \
     Sources/Core.swift Sources/App.swift \
     -framework SwiftUI -framework AppKit
 
