@@ -16,6 +16,13 @@ daemon, no admin rights, all read-only.
 
 Built and tested on: **MacBook Pro (Mac16,8), Apple M4 Pro, macOS 26.5.2**.
 
+## Demo
+
+Plug in a weak charger and it says so; swap to a proper one and the verdict flips to **Good charger**
+as the battery climbs:
+
+<img src="demo.gif" width="320" alt="Charger Check demo: an underpowered 45 W charger flagged, then a 94 W charger charging toward the 85% limit">
+
 ## Install
 
 One line — clones the source, builds it, installs the app to `~/Applications`, adds a
@@ -98,7 +105,7 @@ Quit from the widget's footer. To launch at login, add `Charger Check.app` in
 
 - `Sources/Core.swift` — model, data reader, SwiftUI views
 - `Sources/App.swift` — `@main` menu-bar entry point
-- `preview/Preview.swift` — renders `preview-light.png` / `preview-dark.png` / `menubar-icon.png` offscreen
+- `preview/Preview.swift` — renders the screenshots, menu-bar icon, social card and `demo.gif` offscreen
 - `install.sh` — one-line clone + build + install + Login Item
 - `Info.plist`, `build.sh`
 

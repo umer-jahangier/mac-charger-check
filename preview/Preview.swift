@@ -1,5 +1,7 @@
 import SwiftUI
 import AppKit
+import ImageIO
+import UniformTypeIdentifiers
 
 @MainActor
 func mockMonitor() -> Monitor {
@@ -165,6 +167,94 @@ func renderSocial(file: String) {
     print("wrote \(file)")
 }
 
+// Base snapshot for the animated demo; per-frame fields are overridden below.
+@MainActor
+func demoBase() -> Snapshot {
+    var s = Snapshot()
+    s.valid = true
+    s.external = true
+    s.isCharging = true
+    s.temperatureC = 30.6
+    s.batteryVoltageV = 11.90
+    s.designCapacity = 6249
+    s.rawMaxCapacity = 5440
+    s.cycleCount = 220
+    s.nominalCapacity = 5592
+    s.adapterPresent = true
+    s.adapterVoltageV = 20.0
+    s.systemLoadW = 22.0
+    s.efficiencyLossW = 1.5
+    s.systemVoltageInV = 19.6
+    return s
+}
+
+// Assemble an animated, looping GIF from a storyboard of (snapshot, delay) frames.
+@MainActor
+func renderDemoGIF(file: String, frames: [(Snapshot, Double)]) {
+    let url = URL(fileURLWithPath: file)
+    guard let dest = CGImageDestinationCreateWithURL(
+        url as CFURL, UTType.gif.identifier as CFString, frames.count, nil) else {
+        print("gif: destination failed"); return
+    }
+    let loop = [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]]
+    CGImageDestinationSetProperties(dest, loop as CFDictionary)
+
+    for (snap, delay) in frames {
+        let mon = Monitor(live: false)
+        mon.snap = snap
+        mon.health = Health(maxCapacityPercent: 91, condition: "Normal", cycleCount: 220, loaded: true)
+        let view = ContentView(mon: mon)
+            .environment(\.colorScheme, .dark)
+            .background(Color(white: 0.12))
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1.0
+        guard let cg = renderer.cgImage else { continue }
+        let props = [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFUnclampedDelayTime: delay]]
+        CGImageDestinationAddImage(dest, cg, props as CFDictionary)
+    }
+    print(CGImageDestinationFinalize(dest) ? "wrote \(file)" : "gif: finalize failed")
+}
+
+// Storyboard: an underpowered 45 W charger, then a swap to 94 W while the battery climbs.
+@MainActor
+func demoFrames() -> [(Snapshot, Double)] {
+    var frames: [(Snapshot, Double)] = []
+
+    // Phase A — 45 W underpowered (held so the amber verdict reads).
+    for i in 0..<5 {
+        var s = demoBase()
+        s.percent = 42
+        s.adapterWatts = 45
+        s.adapterTier = 1
+        s.adapterCurrentA = 2.25
+        s.systemPowerInW = 42.5 + Double(i % 2) * 0.4
+        s.batteryPowerW = 23.8
+        s.timeRemaining = 168
+        frames.append((s, i == 4 ? 1.1 : 0.45))
+    }
+
+    // Phase B — swap to 94 W, battery climbs 42 → 48 %.
+    let climb = [42, 43, 44, 45, 46, 47, 48]
+    for (i, p) in climb.enumerated() {
+        var s = demoBase()
+        s.percent = p
+        s.adapterWatts = 94
+        s.adapterTier = 2
+        s.adapterCurrentA = 4.7
+        s.systemPowerInW = 84.6 - Double(i) * 0.3
+        s.batteryPowerW = 61.1 - Double(i) * 0.4
+        s.timeRemaining = 61 - i * 3
+        frames.append((s, i == 0 ? 0.5 : 0.28))
+    }
+
+    // Phase C — hold on the healthy state.
+    if var last = frames.last?.0 {
+        last.percent = 48
+        frames.append((last, 1.6))
+    }
+    return frames
+}
+
 @main
 struct PreviewMain {
     static func main() {
@@ -175,6 +265,7 @@ struct PreviewMain {
             render(dark: true, file: "preview-dark.png")
             renderMenuBar(file: "menubar-icon.png")
             renderSocial(file: ".github/social-preview.png")
+            renderDemoGIF(file: "demo.gif", frames: demoFrames())
             exit(0)
         }
         app.run()
