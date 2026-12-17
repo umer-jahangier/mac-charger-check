@@ -5,6 +5,14 @@ every live power/battery stat macOS exposes — plus a one-click jump to the nat
 
 Built and tested on: **MacBook Pro (Mac16,8), Apple M4 Pro, macOS 26.5.2**.
 
+## Screenshots
+
+The menu-bar popover, in light and dark mode (rendered with live readings):
+
+| Light | Dark |
+|:---:|:---:|
+| <img src="preview-light.png" width="300" alt="ChargeGuard popover — light mode"> | <img src="preview-dark.png" width="300" alt="ChargeGuard popover — dark mode"> |
+
 ## What it shows
 
 | Section | Data |
@@ -58,3 +66,7 @@ Quit from the widget's footer. To launch at login, add `ChargeGuard.app` in
 - `Sources/App.swift` — `@main` menu-bar entry point
 - `preview/Preview.swift` — renders `preview-light.png` / `preview-dark.png` offscreen
 - `Info.plist`, `build.sh`
+
+## License
+
+[MIT](LICENSE) © Umer Jahangier
